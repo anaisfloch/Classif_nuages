@@ -1,0 +1,65 @@
+### --- Projet PPMD25 Sujet 20 --- ###
+
+Objectif : Créer un outil classifiant les points d'un nuage LiDAR pour calculer la biomasse des arbres de haut-jet.
+
+### Etapes : 
+	1- Charger les points
+        Important : sous-échantillonnages
+        Librairies à étudier pour visualiser les points :
+        Manip, visualisation, filtrage -> open3d
+        Lecture/écriture de LAS/LAZ -> laspy
+        Gestion des points et labels -> pandas
+
+	2- Labellisation manuelle d'un nuage
+        Labellisation dans CloudCompare :
+        Colorer/segmenter points selon classe bois/lierre
+        Exporter en .ply ou .csv avec une colonne label
+        Lire avec outil python
+
+	3- Caractérisation des points labellisés
+        Transformer chaque point en un vecteur utile à la classif
+        Intensité du retour LiDAR, caractéristiques géométriques locales : les attributs
+        Inclu matrice de covariance et calcul de valeurs propres
+        Accès à des couleurs associées à chaque point ?
+
+	4- Entrainement d'un modèle de classification (supervisé)
+        Random Forest (sklearn.ensemble.RandomForestClassifier) ?
+        Gradient Boosting (XGBoost, LightGBM) ?
+        Réseaux de neurones (MLP ou architectures 3D type PointNet) ?
+
+	5- Application 
+        Application du modèle à un nouveau nuage non-labellisé
+
+	6- Evaluation des performances
+        Sorte de F-score ? Autres moyens ?
+
+
+
+### --- Cœur du projet : développement de la 3e étape --- ###
+
+### Sous-Etapes :
+*Calcul du voisinage proche
+
+*Détermination des attributs
+Linéarité -> Fort si structure en branche ?
+Planarité -> Fort si surface plane
+Sphéricité -> Fort si volume isotrope (brindille, lierre) ?
+Omnivariance -> Dispersion locale
+Anisotropie	-> Hétérogénéité de la forme (brindille, lierre)
+Densité locale : rho = Nvoisins/(4piR**3)
+Normale locale (vect propre associé à la plus PETITE val propre, donc direction perpendiculaire au plan local)
+Angle de la normale avec la verticale (distinguer points du tronc valeurs quasi nulles VS lierre aléatoire)
+Hauteur relative (pour mettre de côté le tronc bas du reste)
+Intensité du retour fourni disponible ?
+
+Chaque point Pi=(xi,yi,zi)P_i = (x_i, y_i, z_i)Pi​=(xi​,yi​,zi​) représenté par un vecteur attributs:
+fi=[hauteur, densite_locale, planarite, linearite, sphericite, intensite,…]
+
+*Analyse en Composantes Principales PCA : 
+Matrice de covariance -> déterminer les valeurs propres -> calcul des caractéristiques classiques 
+(Weinmann et al., 2015 “Semantic point cloud interpretation based on optimal neighborhoods, relevant features and efficient classifiers”)
+
+*Analyse de corrélation entre les attributs ?
+(exemple : si hauteur relative élevée, dispersion faible et linéarité forte -> peut-être une branche)
+
+
