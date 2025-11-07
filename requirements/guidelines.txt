@@ -52,7 +52,7 @@ Angle de la normale avec la verticale (distinguer points du tronc valeurs quasi 
 Hauteur relative (pour mettre de côté le tronc bas du reste)
 Intensité du retour fourni disponible ?
 
-Chaque point Pi=(xi,yi,zi)P_i = (x_i, y_i, z_i)Pi​=(xi​,yi​,zi​) représenté par un vecteur attributs:
+Chaque point Pi=(xi,yi,zi) représenté par un vecteur attributs:
 fi=[hauteur, densite_locale, planarite, linearite, sphericite, intensite,…]
 
 *Analyse en Composantes Principales PCA : 
